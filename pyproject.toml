@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgivm-alembic"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "alembic>=1.18.4",
+    "ipykernel>=7.2.0",
+    "psycopg[binary]>=3.3.3",
+    "pydantic>=2.12.5",
+    "sqlmodel>=0.0.38",
+    "watchfiles>=1.1.1",
+]
+
+[project.scripts]
+loop = "loop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = 'py312'
+extend-include = ["*.ipynb"]
+exclude = [
+    '.git',
+    '.ruff_cache',
+    '.venv',
+    'celery-exporter',
+]
+
+# Configure double quotes
+[tool.ruff.format]
+quote-style = 'double'
