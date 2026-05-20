@@ -1,4 +1,4 @@
-from postgres:18.3-bookworm as builder
+FROM postgres:18.3-bookworm AS builder
 
 RUN apt-get update && apt-get install -y postgresql-server-dev-18 git make gcc
 
